@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "database-sync"
+version = "0.1.0"
+description = "Standalone database sync utility using SSH tunnel and mysqlclient."
+authors = ["Miroljub Zivkovic <zmiroljub.zivkovic@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "db_sync", from = "src" }]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+mysqlclient = "^2.2.0"
+python-decouple = "^3.8"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+ruff = "^0.6.0"
+
+[tool.poetry.scripts]
+db-sync = "db_sync.cli.main:main"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
